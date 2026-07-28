@@ -2649,7 +2649,7 @@ main {
 
 .contactLinks .emailLine {
   display: grid;
-  grid-template-columns: 106px 1fr;
+  grid-template-columns: 98px 1fr;
   min-height: 67px;
   align-items: center;
   gap: 19px;
