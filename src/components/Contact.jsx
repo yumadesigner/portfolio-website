@@ -7,7 +7,7 @@ export function Contact() {
   const sectionRef = useRef(null);
   useSectionReveal(sectionRef);
   const [copied, setCopied] = useState(false);
-  const email = "mayu24596@gmail.com";
+  const email = "yuma.design.pro@email.com";
 
   const copyEmail = async () => {
     await navigator.clipboard?.writeText(email);
@@ -18,7 +18,7 @@ export function Contact() {
   return (
     <section className="contactSection" id="contact" ref={sectionRef}>
       <Container className="contactGrid">
-        <a className="contactLinkedin" data-reveal="copy" data-reveal-delay="360" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+        <a className="contactLinkedin" data-reveal="copy" data-reveal-delay="360" href="https://www.linkedin.com/in/yu-ma-9b9b8637a/" target="_blank" rel="noreferrer">
           <img src="/assets/figma/linkedin.png" alt="LinkedIn" loading="lazy" decoding="async" />
         </a>
         <h2 data-reveal="title" data-reveal-delay="100">Contact</h2>
