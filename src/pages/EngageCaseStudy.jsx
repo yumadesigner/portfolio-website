@@ -1,13 +1,22 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { X } from "lucide-react";
 
 const engageSections = [
   { src: "/assets/case-studies/ingage/hero.jpg", alt: "Engage+ hero", width: 2806, height: 1822 },
-  { src: "/assets/case-studies/ingage/section-1.png", alt: "Engage+ overview and product strategy", width: 6048, height: 20760 },
-  { src: "/assets/case-studies/ingage/section-2.png", alt: "Engage+ live class experience", width: 6048, height: 29916 },
-  { src: "/assets/case-studies/ingage/section-3.png", alt: "Engage+ forum experience", width: 6048, height: 15604 },
-  { src: "/assets/case-studies/ingage/section-4.png", alt: "Engage+ design system", width: 6048, height: 20680 },
-  { src: "/assets/case-studies/ingage/section-5.png", alt: "Engage+ validation and reflection", width: 6048, height: 13956 },
+  { src: "/assets/case-studies/ingage/section-1-web.jpg", alt: "Engage+ overview and product strategy", width: 3024, height: 10380 },
+  { src: "/assets/case-studies/ingage/section-2-web.jpg", alt: "Engage+ live class experience", width: 3024, height: 14958 },
+  { src: "/assets/case-studies/ingage/section-3-web.jpg", alt: "Engage+ forum experience", width: 3024, height: 7802 },
+  { src: "/assets/case-studies/ingage/section-4-web.jpg", alt: "Engage+ design system", width: 3024, height: 10340 },
+  { src: "/assets/case-studies/ingage/section-5-web.jpg", alt: "Engage+ validation and reflection", width: 3024, height: 6978 },
+];
+
+const engageSectionsZh = [
+  { src: "/assets/case-studies/ingage/zh/Hero.jpg", alt: "Engage+ 高等教育学习参与平台", width: 3024, height: 1964 },
+  { src: "/assets/case-studies/ingage/zh/64.jpg", alt: "项目概述、设计挑战与产品策略", width: 3024, height: 12322 },
+  { src: "/assets/case-studies/ingage/zh/63.jpg", alt: "Live Class：轻量课堂互动、持续学习支持与教学响应", width: 3024, height: 14958 },
+  { src: "/assets/case-studies/ingage/zh/62.jpg", alt: "Forum：结构化参与、连续讨论与教师定向跟进", width: 3024, height: 7802 },
+  { src: "/assets/case-studies/ingage/zh/61.jpg", alt: "学习生态、字体色彩与设计原则", width: 3024, height: 10340 },
+  { src: "/assets/case-studies/ingage/zh/60.jpg", alt: "核心体验验证、项目反思与下一阶段", width: 3024, height: 6978 },
 ];
 
 function TypographyOverlay() {
@@ -147,20 +156,34 @@ function ValidationOverlay() {
   );
 }
 
-export function EngageCaseStudy() {
+export function EngageCaseStudy({ locale = "en" }) {
+  const isZh = locale === "zh";
+  const sections = isZh ? engageSectionsZh : engageSections;
+
+  useEffect(() => {
+    document.documentElement.lang = isZh ? "zh-CN" : "en";
+    return () => { document.documentElement.lang = "en"; };
+  }, [isZh]);
   const closeCaseStudy = () => {
     window.sessionStorage.setItem("portfolio:returnToProjects", "true");
-    window.location.assign("/#projects");
+    window.location.assign(isZh ? "/zh#projects" : "/#projects");
   };
 
   return (
-    <main className="caseStudyOverlay caseStudyEngage">
-      <div className="caseStudyPanel" role="dialog" aria-modal="true" aria-label="Engage+ case study">
-        <button className="caseStudyClose" type="button" onClick={closeCaseStudy} aria-label="Close Engage+ case study">
-          <X aria-hidden="true" size={15} strokeWidth={1.8} />
-        </button>
+    <main className="caseStudyOverlay caseStudyEngage" lang={isZh ? "zh-CN" : "en"} translate="no">
+      <div className="caseStudyPanel" role="dialog" aria-modal="true" aria-label={isZh ? "Engage+ 项目案例" : "Engage+ case study"}>
+        <div className="caseStudyToolbar">
+          <nav className="caseStudyLanguageSwitch" aria-label={isZh ? "选择语言" : "Language selection"}>
+            <a href="/projects/monash-engage" lang="en" aria-current={!isZh ? "page" : undefined}>EN</a>
+            <span aria-hidden="true">/</span>
+            <a href="/zh/projects/monash-engage" lang="zh-CN" aria-current={isZh ? "page" : undefined}>中文</a>
+          </nav>
+          <button className="caseStudyClose" type="button" onClick={closeCaseStudy} aria-label={isZh ? "关闭项目，返回中文主页" : "Close Engage+ case study"}>
+            <X aria-hidden="true" size={15} strokeWidth={1.8} />
+          </button>
+        </div>
         <div className="caseStudyCanvas engageSegmentCanvas">
-          {engageSections.map((section, index) => (
+          {sections.map((section, index) => (
             <section
               className={`engageSegment engageSegment--${index}`}
               id={`engage-section-${index}`}
@@ -175,15 +198,16 @@ export function EngageCaseStudy() {
                 height={section.height}
                 loading={index === 0 ? "eager" : "lazy"}
               />
-              {index === 1 ? <SectionOneCleanup /> : null}
+              {index === 1 && !isZh ? <SectionOneCleanup /> : null}
               {index === 4 ? <EcosystemLoop /> : null}
-              {index === 4 ? <TypographySampleFix /> : null}
-              {index === 4 ? <ColorOverlay /> : null}
-              {index === engageSections.length - 1 ? (
+              {index === 4 && !isZh ? <TypographySampleFix /> : null}
+              {index === 4 && !isZh ? <ColorOverlay /> : null}
+              {index === sections.length - 1 ? (
                 <a
                   className="nextProjectHotspot nextProjectHotspot--engage"
-                  href="/projects/moha"
-                  aria-label="Explore next project: MOHA"
+                  id="next-project"
+                  href={isZh ? "/zh/projects/fresheye" : "/projects/fresheye"}
+                  aria-label={isZh ? "下一个项目：FreshEye" : "Explore next project: FreshEye"}
                 />
               ) : null}
             </section>

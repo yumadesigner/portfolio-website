@@ -41,7 +41,7 @@ const ABOUT_SQUARES = [
   { x: 97, baseY: 4.04, size: 14, depth: 23, xDirection: -0.87, yDirection: -0.14, response: 0.32 },
 ];
 
-export function AboutIntro() {
+export function AboutIntro({ locale = "en" }) {
   const sceneRef = useRef(null);
 
   useEffect(() => {
@@ -180,20 +180,26 @@ export function AboutIntro() {
   return (
     <section className="aboutScene" id="about" ref={sceneRef}>
       <div className="aboutSceneStage">
-        <div className="aboutIntroSection">
+        <div className="aboutIntroSection" translate="no">
           <Container className="aboutIntroInner">
             <div className="aboutIntroContent">
               <SectionLabel dark variant="brace" className="aboutIntroKicker">
-                About
+                {locale === "zh" ? "关于我" : "About"}
               </SectionLabel>
-              <h2>
-                I design products that make
-                <br />
-                <em>complexity feel simple.</em>
+              <h2 className={locale === "zh" ? "aboutIntroTitleZh" : undefined}>
+                {locale === "zh" ? (
+                  <>
+                    <span>我通过产品设计</span>
+                    <em>让复杂变得简单<span className="aboutIntroPunctuation">。</span></em>
+                  </>
+                ) : (
+                  <>I design products that make<br /><em>complexity feel simple.</em></>
+                )}
               </h2>
-              <p>
-                My work combines product thinking, interaction design, and visual systems to create digital experiences that are
-                intuitive, engaging, and meaningful.
+              <p className={locale === "zh" ? "zhCopy" : undefined}>
+                {locale === "zh"
+                  ? "我以产品思维梳理复杂问题，通过交互与视觉建立清晰秩序，让数字体验更自然、更有意义。"
+                  : "I use product thinking to untangle complex problems, creating clarity through interaction and visual design so digital experiences feel more natural and meaningful."}
               </p>
             </div>
             <div className="aboutPixels" aria-hidden="true">

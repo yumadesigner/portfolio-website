@@ -4,7 +4,7 @@ import { Container } from "./Container";
 import { SectionLabel } from "./SectionLabel";
 import { useSectionReveal } from "../hooks/useSectionReveal";
 
-export function SelectedWork() {
+export function SelectedWork({ locale = "en" }) {
   const sectionRef = useRef(null);
   useSectionReveal(sectionRef);
   const sliderRef = useRef(null);
@@ -85,7 +85,7 @@ export function SelectedWork() {
             className="selectedWorkCard"
             data-reveal="card"
             data-reveal-delay={260 + (Number(project.number) - 1) * 150}
-            href={project.href}
+            href={locale === "zh" && project.hrefZh ? project.hrefZh : project.href}
             key={project.title}
             role="listitem"
             onClick={handleCardClick}
@@ -99,10 +99,10 @@ export function SelectedWork() {
             <div className="selectedWorkMeta">
               <div className="selectedWorkTitleLine">
                 <span className="selectedWorkNumber">{project.number}</span>
-                <h3>{project.title}</h3>
+                <h3 translate="no" lang="en" className="notranslate">{project.title}</h3>
               </div>
               <span>{project.category}</span>
-              <p>{project.summary}</p>
+              <p className={locale === "zh" ? "zhCopy" : undefined}>{locale === "zh" ? project.summaryZh : project.summary}</p>
             </div>
           </a>
         ))}

@@ -1,6 +1,18 @@
 {
   "rewrites": [
     {
+      "source": "/zh",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/zh/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/zh/projects/:path*",
+      "destination": "/index.html"
+    },
+    {
       "source": "/projects/:path*",
       "destination": "/index.html"
     }

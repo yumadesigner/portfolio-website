@@ -22,10 +22,17 @@ import "lenis/dist/lenis.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function PortfolioHome() {
+function PortfolioHome({ locale = "en" }) {
   const [activeHref, setActiveHref] = useState("#projects");
   const [indicatorStyle, setIndicatorStyle] = useState({ opacity: 0 });
   const smoothScrollRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
+    return () => {
+      document.documentElement.lang = "en";
+    };
+  }, [locale]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -218,13 +225,13 @@ function PortfolioHome() {
     <>
       <GlobalNavigation activeHref={activeHref} indicatorStyle={indicatorStyle} onNavigate={handleNavigate} />
       <main>
-        <Hero />
-        <SelectedWork />
-        <AboutIntro />
-        <Profile />
-        <Journey />
-        <WhatIBring />
-        <Contact />
+        <Hero locale={locale} />
+        <SelectedWork locale={locale} />
+        <AboutIntro locale={locale} />
+        <Profile locale={locale} />
+        <Journey locale={locale} />
+        <WhatIBring locale={locale} />
+        <Contact locale={locale} />
         <SectionSheetTransitions />
       </main>
       <CustomCursor />
@@ -233,23 +240,23 @@ function PortfolioHome() {
 }
 
 function App() {
-  if (window.location.pathname === "/projects/fresheye") {
-    return <FreshEyeCaseStudy />;
+  if (["/projects/fresheye", "/zh/projects/fresheye"].includes(window.location.pathname.replace(/\/$/, ""))) {
+    return <FreshEyeCaseStudy locale={window.location.pathname.startsWith("/zh/") ? "zh" : "en"} />;
   }
 
-  if (window.location.pathname === "/projects/monash-engage") {
-    return <EngageCaseStudy />;
+  if (["/projects/monash-engage", "/zh/projects/monash-engage"].includes(window.location.pathname.replace(/\/$/, ""))) {
+    return <EngageCaseStudy locale={window.location.pathname.startsWith("/zh/") ? "zh" : "en"} />;
   }
 
-  if (window.location.pathname === "/projects/moha") {
-    return <MohaCaseStudy />;
+  if (["/projects/moha", "/zh/projects/moha"].includes(window.location.pathname.replace(/\/$/, ""))) {
+    return <MohaCaseStudy locale={window.location.pathname.startsWith("/zh/") ? "zh" : "en"} />;
   }
 
-  if (window.location.pathname === "/projects/cloudmate") {
-    return <CloudMateCaseStudy />;
+  if (["/projects/cloudmate", "/zh/projects/cloudmate"].includes(window.location.pathname.replace(/\/$/, ""))) {
+    return <CloudMateCaseStudy locale={window.location.pathname.startsWith("/zh/") ? "zh" : "en"} />;
   }
 
-  return <PortfolioHome />;
+  return <PortfolioHome locale={window.location.pathname === "/zh" || window.location.pathname === "/zh/" ? "zh" : "en"} />;
 }
 
 createRoot(document.getElementById("root")).render(<App />);

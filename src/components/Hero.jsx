@@ -7,7 +7,7 @@ const repeatedHeroImages = Array.from({ length: 3 }, (_, sequence) =>
   heroStripImages.map((image) => ({ ...image, key: `${sequence}-${image.src}` })),
 ).flat();
 
-export function Hero() {
+export function Hero({ locale = "en" }) {
   const sectionRef = useRef(null);
   const titleLineOneRef = useRef(null);
   const titleLineTwoRef = useRef(null);
@@ -22,7 +22,16 @@ export function Hero() {
     <section className="heroSection" id="home" ref={sectionRef}>
       <Container className="heroInner">
         <div className="heroTopRow">
-          <p>Product & Interaction Designer</p>
+          <p translate="no">{locale === "zh" ? "产品与交互设计师" : "Product & Interaction Designer"}</p>
+          <nav className="languageSwitch" aria-label="Language selection">
+            <a className={locale === "en" ? "isActive" : ""} href="/" lang="en" aria-current={locale === "en" ? "page" : undefined}>
+              EN
+            </a>
+            <span aria-hidden="true">/</span>
+            <a className={locale === "zh" ? "isActive" : ""} href="/zh" lang="zh-CN" aria-current={locale === "zh" ? "page" : undefined}>
+              中文
+            </a>
+          </nav>
         </div>
       </Container>
 
